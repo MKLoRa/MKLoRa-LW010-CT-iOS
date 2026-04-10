@@ -454,227 +454,227 @@ PODS:
     - MJRefresh (~> 3.7.5)
     - MKBaseModuleLibrary
     - MKCustomUIModule/View/MKTextField
-  - MKFilterPagesModule (0.0.9):
+  - MKFilterPagesModule (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
-    - MKFilterPagesModule/FilterByAdvNamePage (= 0.0.9)
-    - MKFilterPagesModule/FilterByBeaconPage (= 0.0.9)
-    - MKFilterPagesModule/FilterByBXPButtonPage (= 0.0.9)
-    - MKFilterPagesModule/FilterByBXPSensorInfoPage (= 0.0.9)
-    - MKFilterPagesModule/FilterByBXPTagPage (= 0.0.9)
-    - MKFilterPagesModule/FilterByMacPage (= 0.0.9)
-    - MKFilterPagesModule/FilterByNanoBeaconPage (= 0.0.9)
-    - MKFilterPagesModule/FilterByOtherPage (= 0.0.9)
-    - MKFilterPagesModule/FilterByPirPage (= 0.0.9)
-    - MKFilterPagesModule/FilterByTLMPage (= 0.0.9)
-    - MKFilterPagesModule/FilterByTofPage (= 0.0.9)
-    - MKFilterPagesModule/FilterByUIDPage (= 0.0.9)
-    - MKFilterPagesModule/FilterByURLPage (= 0.0.9)
+    - MKFilterPagesModule/FilterByAdvNamePage (= 0.0.10)
+    - MKFilterPagesModule/FilterByBeaconPage (= 0.0.10)
+    - MKFilterPagesModule/FilterByBXPButtonPage (= 0.0.10)
+    - MKFilterPagesModule/FilterByBXPSensorInfoPage (= 0.0.10)
+    - MKFilterPagesModule/FilterByBXPTagPage (= 0.0.10)
+    - MKFilterPagesModule/FilterByMacPage (= 0.0.10)
+    - MKFilterPagesModule/FilterByNanoBeaconPage (= 0.0.10)
+    - MKFilterPagesModule/FilterByOtherPage (= 0.0.10)
+    - MKFilterPagesModule/FilterByPirPage (= 0.0.10)
+    - MKFilterPagesModule/FilterByTLMPage (= 0.0.10)
+    - MKFilterPagesModule/FilterByTofPage (= 0.0.10)
+    - MKFilterPagesModule/FilterByUIDPage (= 0.0.10)
+    - MKFilterPagesModule/FilterByURLPage (= 0.0.10)
     - MLInputDodger
-  - MKFilterPagesModule/FilterByAdvNamePage (0.0.9):
+  - MKFilterPagesModule/FilterByAdvNamePage (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
-    - MKFilterPagesModule/FilterByAdvNamePage/Controller (= 0.0.9)
-    - MKFilterPagesModule/FilterByAdvNamePage/Protocol (= 0.0.9)
+    - MKFilterPagesModule/FilterByAdvNamePage/Controller (= 0.0.10)
+    - MKFilterPagesModule/FilterByAdvNamePage/Protocol (= 0.0.10)
     - MLInputDodger
-  - MKFilterPagesModule/FilterByAdvNamePage/Controller (0.0.9):
+  - MKFilterPagesModule/FilterByAdvNamePage/Controller (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MKFilterPagesModule/FilterByAdvNamePage/Protocol
     - MLInputDodger
-  - MKFilterPagesModule/FilterByAdvNamePage/Protocol (0.0.9):
+  - MKFilterPagesModule/FilterByAdvNamePage/Protocol (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MLInputDodger
-  - MKFilterPagesModule/FilterByBeaconPage (0.0.9):
+  - MKFilterPagesModule/FilterByBeaconPage (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
-    - MKFilterPagesModule/FilterByBeaconPage/Controller (= 0.0.9)
-    - MKFilterPagesModule/FilterByBeaconPage/Protocol (= 0.0.9)
+    - MKFilterPagesModule/FilterByBeaconPage/Controller (= 0.0.10)
+    - MKFilterPagesModule/FilterByBeaconPage/Protocol (= 0.0.10)
     - MLInputDodger
-  - MKFilterPagesModule/FilterByBeaconPage/Controller (0.0.9):
+  - MKFilterPagesModule/FilterByBeaconPage/Controller (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MKFilterPagesModule/FilterByBeaconPage/Protocol
     - MLInputDodger
-  - MKFilterPagesModule/FilterByBeaconPage/Protocol (0.0.9):
+  - MKFilterPagesModule/FilterByBeaconPage/Protocol (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MLInputDodger
-  - MKFilterPagesModule/FilterByBXPButtonPage (0.0.9):
+  - MKFilterPagesModule/FilterByBXPButtonPage (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
-    - MKFilterPagesModule/FilterByBXPButtonPage/Controller (= 0.0.9)
-    - MKFilterPagesModule/FilterByBXPButtonPage/Protocol (= 0.0.9)
+    - MKFilterPagesModule/FilterByBXPButtonPage/Controller (= 0.0.10)
+    - MKFilterPagesModule/FilterByBXPButtonPage/Protocol (= 0.0.10)
     - MLInputDodger
-  - MKFilterPagesModule/FilterByBXPButtonPage/Controller (0.0.9):
+  - MKFilterPagesModule/FilterByBXPButtonPage/Controller (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MKFilterPagesModule/FilterByBXPButtonPage/Protocol
     - MLInputDodger
-  - MKFilterPagesModule/FilterByBXPButtonPage/Protocol (0.0.9):
+  - MKFilterPagesModule/FilterByBXPButtonPage/Protocol (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MLInputDodger
-  - MKFilterPagesModule/FilterByBXPSensorInfoPage (0.0.9):
+  - MKFilterPagesModule/FilterByBXPSensorInfoPage (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
-    - MKFilterPagesModule/FilterByBXPSensorInfoPage/Controller (= 0.0.9)
-    - MKFilterPagesModule/FilterByBXPSensorInfoPage/Protocol (= 0.0.9)
+    - MKFilterPagesModule/FilterByBXPSensorInfoPage/Controller (= 0.0.10)
+    - MKFilterPagesModule/FilterByBXPSensorInfoPage/Protocol (= 0.0.10)
     - MLInputDodger
-  - MKFilterPagesModule/FilterByBXPSensorInfoPage/Controller (0.0.9):
+  - MKFilterPagesModule/FilterByBXPSensorInfoPage/Controller (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MKFilterPagesModule/FilterByBXPSensorInfoPage/Protocol
     - MLInputDodger
-  - MKFilterPagesModule/FilterByBXPSensorInfoPage/Protocol (0.0.9):
+  - MKFilterPagesModule/FilterByBXPSensorInfoPage/Protocol (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MLInputDodger
-  - MKFilterPagesModule/FilterByBXPTagPage (0.0.9):
+  - MKFilterPagesModule/FilterByBXPTagPage (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
-    - MKFilterPagesModule/FilterByBXPTagPage/Controller (= 0.0.9)
-    - MKFilterPagesModule/FilterByBXPTagPage/Protocol (= 0.0.9)
+    - MKFilterPagesModule/FilterByBXPTagPage/Controller (= 0.0.10)
+    - MKFilterPagesModule/FilterByBXPTagPage/Protocol (= 0.0.10)
     - MLInputDodger
-  - MKFilterPagesModule/FilterByBXPTagPage/Controller (0.0.9):
+  - MKFilterPagesModule/FilterByBXPTagPage/Controller (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MKFilterPagesModule/FilterByBXPTagPage/Protocol
     - MLInputDodger
-  - MKFilterPagesModule/FilterByBXPTagPage/Protocol (0.0.9):
+  - MKFilterPagesModule/FilterByBXPTagPage/Protocol (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MLInputDodger
-  - MKFilterPagesModule/FilterByMacPage (0.0.9):
+  - MKFilterPagesModule/FilterByMacPage (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
-    - MKFilterPagesModule/FilterByMacPage/Controller (= 0.0.9)
-    - MKFilterPagesModule/FilterByMacPage/Protocol (= 0.0.9)
+    - MKFilterPagesModule/FilterByMacPage/Controller (= 0.0.10)
+    - MKFilterPagesModule/FilterByMacPage/Protocol (= 0.0.10)
     - MLInputDodger
-  - MKFilterPagesModule/FilterByMacPage/Controller (0.0.9):
+  - MKFilterPagesModule/FilterByMacPage/Controller (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MKFilterPagesModule/FilterByMacPage/Protocol
     - MLInputDodger
-  - MKFilterPagesModule/FilterByMacPage/Protocol (0.0.9):
+  - MKFilterPagesModule/FilterByMacPage/Protocol (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MLInputDodger
-  - MKFilterPagesModule/FilterByNanoBeaconPage (0.0.9):
+  - MKFilterPagesModule/FilterByNanoBeaconPage (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
-    - MKFilterPagesModule/FilterByNanoBeaconPage/Controller (= 0.0.9)
-    - MKFilterPagesModule/FilterByNanoBeaconPage/Protocol (= 0.0.9)
-    - MKFilterPagesModule/FilterByNanoBeaconPage/View (= 0.0.9)
+    - MKFilterPagesModule/FilterByNanoBeaconPage/Controller (= 0.0.10)
+    - MKFilterPagesModule/FilterByNanoBeaconPage/Protocol (= 0.0.10)
+    - MKFilterPagesModule/FilterByNanoBeaconPage/View (= 0.0.10)
     - MLInputDodger
-  - MKFilterPagesModule/FilterByNanoBeaconPage/Controller (0.0.9):
+  - MKFilterPagesModule/FilterByNanoBeaconPage/Controller (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MKFilterPagesModule/FilterByNanoBeaconPage/Protocol
     - MKFilterPagesModule/FilterByNanoBeaconPage/View
     - MLInputDodger
-  - MKFilterPagesModule/FilterByNanoBeaconPage/Protocol (0.0.9):
+  - MKFilterPagesModule/FilterByNanoBeaconPage/Protocol (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MLInputDodger
-  - MKFilterPagesModule/FilterByNanoBeaconPage/View (0.0.9):
+  - MKFilterPagesModule/FilterByNanoBeaconPage/View (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MLInputDodger
-  - MKFilterPagesModule/FilterByOtherPage (0.0.9):
+  - MKFilterPagesModule/FilterByOtherPage (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
-    - MKFilterPagesModule/FilterByOtherPage/Controller (= 0.0.9)
-    - MKFilterPagesModule/FilterByOtherPage/Model (= 0.0.9)
-    - MKFilterPagesModule/FilterByOtherPage/Protocol (= 0.0.9)
+    - MKFilterPagesModule/FilterByOtherPage/Controller (= 0.0.10)
+    - MKFilterPagesModule/FilterByOtherPage/Model (= 0.0.10)
+    - MKFilterPagesModule/FilterByOtherPage/Protocol (= 0.0.10)
     - MLInputDodger
-  - MKFilterPagesModule/FilterByOtherPage/Controller (0.0.9):
+  - MKFilterPagesModule/FilterByOtherPage/Controller (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MKFilterPagesModule/FilterByOtherPage/Protocol
     - MLInputDodger
-  - MKFilterPagesModule/FilterByOtherPage/Model (0.0.9):
+  - MKFilterPagesModule/FilterByOtherPage/Model (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MLInputDodger
-  - MKFilterPagesModule/FilterByOtherPage/Protocol (0.0.9):
+  - MKFilterPagesModule/FilterByOtherPage/Protocol (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MKFilterPagesModule/FilterByOtherPage/Model
     - MLInputDodger
-  - MKFilterPagesModule/FilterByPirPage (0.0.9):
+  - MKFilterPagesModule/FilterByPirPage (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
-    - MKFilterPagesModule/FilterByPirPage/Controller (= 0.0.9)
-    - MKFilterPagesModule/FilterByPirPage/Protocol (= 0.0.9)
+    - MKFilterPagesModule/FilterByPirPage/Controller (= 0.0.10)
+    - MKFilterPagesModule/FilterByPirPage/Protocol (= 0.0.10)
     - MLInputDodger
-  - MKFilterPagesModule/FilterByPirPage/Controller (0.0.9):
+  - MKFilterPagesModule/FilterByPirPage/Controller (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MKFilterPagesModule/FilterByPirPage/Protocol
     - MLInputDodger
-  - MKFilterPagesModule/FilterByPirPage/Protocol (0.0.9):
+  - MKFilterPagesModule/FilterByPirPage/Protocol (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MLInputDodger
-  - MKFilterPagesModule/FilterByTLMPage (0.0.9):
+  - MKFilterPagesModule/FilterByTLMPage (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
-    - MKFilterPagesModule/FilterByTLMPage/Controller (= 0.0.9)
-    - MKFilterPagesModule/FilterByTLMPage/Protocol (= 0.0.9)
+    - MKFilterPagesModule/FilterByTLMPage/Controller (= 0.0.10)
+    - MKFilterPagesModule/FilterByTLMPage/Protocol (= 0.0.10)
     - MLInputDodger
-  - MKFilterPagesModule/FilterByTLMPage/Controller (0.0.9):
+  - MKFilterPagesModule/FilterByTLMPage/Controller (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MKFilterPagesModule/FilterByTLMPage/Protocol
     - MLInputDodger
-  - MKFilterPagesModule/FilterByTLMPage/Protocol (0.0.9):
+  - MKFilterPagesModule/FilterByTLMPage/Protocol (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MLInputDodger
-  - MKFilterPagesModule/FilterByTofPage (0.0.9):
+  - MKFilterPagesModule/FilterByTofPage (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
-    - MKFilterPagesModule/FilterByTofPage/Controller (= 0.0.9)
-    - MKFilterPagesModule/FilterByTofPage/Protocol (= 0.0.9)
+    - MKFilterPagesModule/FilterByTofPage/Controller (= 0.0.10)
+    - MKFilterPagesModule/FilterByTofPage/Protocol (= 0.0.10)
     - MLInputDodger
-  - MKFilterPagesModule/FilterByTofPage/Controller (0.0.9):
+  - MKFilterPagesModule/FilterByTofPage/Controller (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MKFilterPagesModule/FilterByTofPage/Protocol
     - MLInputDodger
-  - MKFilterPagesModule/FilterByTofPage/Protocol (0.0.9):
+  - MKFilterPagesModule/FilterByTofPage/Protocol (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MLInputDodger
-  - MKFilterPagesModule/FilterByUIDPage (0.0.9):
+  - MKFilterPagesModule/FilterByUIDPage (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
-    - MKFilterPagesModule/FilterByUIDPage/Controller (= 0.0.9)
-    - MKFilterPagesModule/FilterByUIDPage/Protocol (= 0.0.9)
+    - MKFilterPagesModule/FilterByUIDPage/Controller (= 0.0.10)
+    - MKFilterPagesModule/FilterByUIDPage/Protocol (= 0.0.10)
     - MLInputDodger
-  - MKFilterPagesModule/FilterByUIDPage/Controller (0.0.9):
+  - MKFilterPagesModule/FilterByUIDPage/Controller (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MKFilterPagesModule/FilterByUIDPage/Protocol
     - MLInputDodger
-  - MKFilterPagesModule/FilterByUIDPage/Protocol (0.0.9):
+  - MKFilterPagesModule/FilterByUIDPage/Protocol (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MLInputDodger
-  - MKFilterPagesModule/FilterByURLPage (0.0.9):
+  - MKFilterPagesModule/FilterByURLPage (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
-    - MKFilterPagesModule/FilterByURLPage/Controller (= 0.0.9)
-    - MKFilterPagesModule/FilterByURLPage/Protocol (= 0.0.9)
+    - MKFilterPagesModule/FilterByURLPage/Controller (= 0.0.10)
+    - MKFilterPagesModule/FilterByURLPage/Protocol (= 0.0.10)
     - MLInputDodger
-  - MKFilterPagesModule/FilterByURLPage/Controller (0.0.9):
+  - MKFilterPagesModule/FilterByURLPage/Controller (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MKFilterPagesModule/FilterByURLPage/Protocol
     - MLInputDodger
-  - MKFilterPagesModule/FilterByURLPage/Protocol (0.0.9):
+  - MKFilterPagesModule/FilterByURLPage/Protocol (0.0.10):
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MLInputDodger
@@ -2329,7 +2329,7 @@ SPEC CHECKSUMS:
   MKBaseBleModule: 15aa067c4e408a473e025b1a768ebce00a7e5949
   MKBaseModuleLibrary: 42c50100661a5b394e396fbffb402350786dbc55
   MKCustomUIModule: 6304b13cf253c678c46bb6e1ec3bd2c3bb0f0a37
-  MKFilterPagesModule: 77901a7b060631f06eee724e00c891be01e7e45a
+  MKFilterPagesModule: ae233db0335512b5bd95aeed8fae1a1469d55347
   MKLoRaWAN-CT: a1ea1f8d3f51fefed1080c933d6feb40770fba2a
   MLInputDodger: 79a0e420a80d0d3bba122bf2639603cc76609ba8
   SSZipArchive: fe6a26b2a54d5a0890f2567b5cc6de5caa600aef
