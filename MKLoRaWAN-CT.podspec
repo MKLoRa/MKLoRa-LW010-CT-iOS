@@ -73,7 +73,7 @@ TODO: Add long description of the pod here.
     ss.dependency 'MKFilterPagesModule'
     ss.dependency 'HHTransition'
     ss.dependency 'MLInputDodger'
-    ss.dependency 'NordicDFU'
+    ss.dependency 'NordicDFU', '4.16.0'
   end
   
 end
