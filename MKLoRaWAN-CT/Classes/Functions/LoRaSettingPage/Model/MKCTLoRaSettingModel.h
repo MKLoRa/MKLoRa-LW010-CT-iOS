@@ -48,6 +48,18 @@ NS_ASSUME_NONNULL_BEGIN
  */
 @property (nonatomic, assign)NSInteger region;
 
+/// 0:Third Party NS  1:MOKO IoT DM
+@property (nonatomic, assign)NSInteger platform;
+
+/// Gateway ID
+@property (nonatomic, copy)NSString *gatewayEUI;
+
+/// 当前region（根据platform转换后的标准索引）
+- (NSInteger)currentRegion;
+
+/// Region列表（根据platform返回不同的列表）
+- (NSArray<NSString *> *)RegionList;
+
 /// 底部是否需要高级选项
 @property (nonatomic, assign)BOOL needAdvanceSetting;
 
