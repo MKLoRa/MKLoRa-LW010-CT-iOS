@@ -28,9 +28,9 @@
 
 #import "MKCTLoRaSettingModel.h"
 
-#import <MKIotDMApp/MKIDMLoginManager.h>
-#import <MKIotDMApp/MKIDMNetWorkRequest.h>
-#import <MKIotDMApp/MKIDMUrlDefinition.h>
+#import "MKIDMLoginManager.h"
+#import "MKIDMNetWorkRequest.h"
+#import "MKIDMUrlDefinition.h"
 
 #import "MKCTConnectModel.h"
 #import "MKCTCreateLoRaDeviceModel.h"
