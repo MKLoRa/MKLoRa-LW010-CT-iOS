@@ -1,1 +1,0 @@
-../Functions/TempMonitorSettingsPage/Model/MKCTTempMonitorSettingsModel.h

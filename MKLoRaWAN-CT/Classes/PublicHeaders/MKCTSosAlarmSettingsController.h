@@ -1,1 +1,0 @@
-../Functions/SosAlarmSettingsPage/Controller/MKCTSosAlarmSettingsController.h

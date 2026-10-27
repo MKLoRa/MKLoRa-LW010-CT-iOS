@@ -1,1 +1,0 @@
-../Functions/SosAlarmSettingsPage/Model/MKCTSosAlarmSettingsModel.h

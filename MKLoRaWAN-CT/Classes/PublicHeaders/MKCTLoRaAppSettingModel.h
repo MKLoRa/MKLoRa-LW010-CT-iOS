@@ -1,1 +1,0 @@
-../Functions/LoRaApplicationPage/Model/MKCTLoRaAppSettingModel.h

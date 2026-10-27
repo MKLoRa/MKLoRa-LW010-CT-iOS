@@ -1,1 +1,0 @@
-../Functions/TempMonitorSettingsPage/View/MKCTTempMonitorValueCell.h

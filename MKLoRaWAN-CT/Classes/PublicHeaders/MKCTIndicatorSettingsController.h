@@ -1,1 +1,0 @@
-../Functions/IndicatorSettingsPage/Controller/MKCTIndicatorSettingsController.h
