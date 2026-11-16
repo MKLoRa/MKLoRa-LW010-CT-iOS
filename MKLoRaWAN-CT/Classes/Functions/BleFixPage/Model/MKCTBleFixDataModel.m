@@ -8,10 +8,19 @@
 
 #import "MKCTBleFixDataModel.h"
 
+#import <UIKit/UIKit.h>
+
 #import "MKMacroDefines.h"
+
+#import "MKFilterByMacController.h"
+#import "MKFilterByAdvNameController.h"
 
 #import "MKCTInterface.h"
 #import "MKCTInterface+MKCTConfig.h"
+
+#import "MKCTFilterByMacModel.h"
+#import "MKCTFilterByAdvNameModel.h"
+#import "MKCTFilterByRawDataController.h"
 
 @interface MKCTBleFixDataModel ()
 
@@ -22,6 +31,71 @@
 @end
 
 @implementation MKCTBleFixDataModel
+
+- (instancetype)init {
+    self = [super init];
+    if (self) {
+        _pageTitle = @"Bluetooth Fix";
+        _saveIconName = @"ct_slotSaveIcon";
+        _bundleName = @"MKLoRaWAN-CT";
+    }
+    return self;
+}
+
+#pragma mark - MKCTFilterBleFixProtocol
+
+- (void)timeoutTextFieldValueChanged:(NSString *)value {
+    self.timeout = value;
+}
+
+- (void)numberOfMACTextFieldValueChanged:(NSString *)value {
+    self.number = value;
+}
+
+- (NSArray<NSString *> *)priorityDataList {
+    return @[@"Time Priority", @"RSSI Priority"];
+}
+
+- (void)priorityChanged:(NSInteger)dataListIndex {
+    self.priority = dataListIndex;
+}
+
+- (void)rssiSliderValueChanged:(NSInteger)value {
+    self.rssi = value;
+}
+
+- (NSArray<NSString *> *)relationshipDataList {
+    return @[@"Null", @"Only MAC", @"Only ADV Name", @"Only Raw Data", @"ADV Name & Raw Data", @"MAC & ADV Name & Raw Data", @"ADV Name | Raw Data"];
+}
+
+- (void)relationshipChanged:(NSInteger)dataListIndex {
+    self.relationship = dataListIndex;
+}
+
+- (void)pushFilterByMACControllerWithNav:(UINavigationController *)nav {
+    MKFilterByMacController *vc = [[MKFilterByMacController alloc] init];
+    MKCTFilterByMacModel *model = [[MKCTFilterByMacModel alloc] init];
+    model.pageTitle = @"Filter by MAC";
+    vc.protocol = model;
+    [nav pushViewController:vc animated:YES];
+}
+
+- (void)pushFilterByAdvNameControllerWithNav:(UINavigationController *)nav {
+    MKFilterByAdvNameController *vc = [[MKFilterByAdvNameController alloc] init];
+    MKCTFilterByAdvNameModel *model = [[MKCTFilterByAdvNameModel alloc] init];
+    model.pageTitle = @"Filter by ADV Name";
+    vc.protocol = model;
+    [nav pushViewController:vc animated:YES];
+}
+
+- (void)pushFilterByRawDataControllerWithNav:(UINavigationController *)nav {
+    MKCTFilterByRawDataController *vc = [[MKCTFilterByRawDataController alloc] init];
+    [nav pushViewController:vc animated:YES];
+}
+
+- (BOOL)hasPayloadContentsSection {
+    return NO;
+}
 
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
     dispatch_async(self.readQueue, ^{

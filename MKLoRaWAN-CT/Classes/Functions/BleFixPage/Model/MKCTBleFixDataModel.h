@@ -8,9 +8,17 @@
 
 #import <Foundation/Foundation.h>
 
+#import "MKCTFilterBleFixProtocol.h"
+
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKCTBleFixDataModel : NSObject
+@interface MKCTBleFixDataModel : NSObject<MKCTFilterBleFixProtocol>
+
+@property (nonatomic, copy)NSString *pageTitle;
+
+@property (nonatomic, copy)NSString *saveIconName;
+
+@property (nonatomic, copy, nullable)NSString *bundleName;
 
 /// 1~10
 @property (nonatomic, copy)NSString *timeout;

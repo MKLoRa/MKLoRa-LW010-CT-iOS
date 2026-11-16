@@ -8,9 +8,13 @@
 
 #import <Foundation/Foundation.h>
 
+#import "MKCTFilterByRawDataProtocol.h"
+
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKCTFilterByRawDataModel : NSObject
+@interface MKCTFilterByRawDataModel : NSObject<MKCTFilterByRawDataProtocol>
+
+@property (nonatomic, copy)NSString *pageTitle;
 
 @property (nonatomic, assign)BOOL iBeacon;
 
@@ -35,6 +39,8 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, assign)BOOL pir;
 
 @property (nonatomic, assign)BOOL tof;
+
+@property (nonatomic, assign)BOOL nanoBeacon;
 
 @property (nonatomic, assign)BOOL other;
 
