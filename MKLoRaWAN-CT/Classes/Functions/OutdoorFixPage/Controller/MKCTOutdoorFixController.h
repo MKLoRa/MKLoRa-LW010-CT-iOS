@@ -6,11 +6,11 @@
 //  Copyright © 2024 lovexiaoxia. All rights reserved.
 //
 
-#import "MKBaseViewController.h"
+#import "MKLoRaOutdoorFixController.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKCTOutdoorFixController : MKBaseViewController
+@interface MKCTOutdoorFixController : MKLoRaOutdoorFixController
 
 @end
 
