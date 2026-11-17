@@ -9,6 +9,7 @@
 #import <Foundation/Foundation.h>
 
 #import "MKCTSDKNormalDefines.h"
+#import "MKLoRaTimingModePageProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -22,7 +23,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @end
 
-@interface MKCTTimingModeModel : NSObject
+@interface MKCTTimingModeModel : NSObject<MKLoRaTimingModePageProtocol>
 
 /*
  0:BLE
@@ -39,6 +40,10 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)configData:(NSArray <MKCTTimingModeTimePointModel *>*)pointList
           sucBlock:(void (^)(void))sucBlock
        failedBlock:(void (^)(NSError *error))failedBlock;
+
+
+
+@property (nonatomic, assign)NSInteger maxPointList;
 
 @end
 

@@ -1,22 +1,19 @@
 //
-//  MKCTTimingModeModel.m
+//  MKCTPeriodicModeModel.m
 //  MKLoRaWAN-CT_Example
 //
 //  Created by aa on 2021/5/24.
 //  Copyright © 2021 aadyx2007@163.com. All rights reserved.
 //
 
-#import "MKCTTimingModeModel.h"
+#import "MKCTPeriodicModeModel.h"
 
 #import "MKMacroDefines.h"
 
 #import "MKCTInterface.h"
 #import "MKCTInterface+MKCTConfig.h"
 
-@implementation MKCTTimingModeTimePointModel
-@end
-
-@interface MKCTTimingModeModel ()
+@interface MKCTPeriodicModeModel ()
 
 @property (nonatomic, strong)dispatch_queue_t readQueue;
 
@@ -24,7 +21,7 @@
 
 @end
 
-@implementation MKCTTimingModeModel
+@implementation MKCTPeriodicModeModel
 
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
     dispatch_async(self.readQueue, ^{
@@ -32,8 +29,8 @@
             [self operationFailedBlockWithMsg:@"Read Positioning Strategy Error" block:failedBlock];
             return;
         }
-        if (![self readReportingTimePoint]) {
-            [self operationFailedBlockWithMsg:@"Read Reporting Time Point Error" block:failedBlock];
+        if (![self readReportInterval]) {
+            [self operationFailedBlockWithMsg:@"Read Report Interval Error" block:failedBlock];
             return;
         }
         moko_dispatch_main_safe(^{
@@ -44,16 +41,18 @@
     });
 }
 
-- (void)configData:(NSArray <MKCTTimingModeTimePointModel *>*)pointList
-          sucBlock:(void (^)(void))sucBlock
-       failedBlock:(void (^)(NSError *error))failedBlock {
+- (void)configDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
     dispatch_async(self.readQueue, ^{
+        if (![self validParams]) {
+            [self operationFailedBlockWithMsg:@"Opps！Save failed. Please check the input characters and try again." block:failedBlock];
+            return;
+        }
         if (![self configStrategy]) {
             [self operationFailedBlockWithMsg:@"Config Positioning Strategy Error" block:failedBlock];
             return;
         }
-        if (![self configReportingTimePoint:pointList]) {
-            [self operationFailedBlockWithMsg:@"Config Reporting Time Point Error" block:failedBlock];
+        if (![self configReportInterval]) {
+            [self operationFailedBlockWithMsg:@"Config Report Interval Error" block:failedBlock];
             return;
         }
         moko_dispatch_main_safe(^{
@@ -67,7 +66,7 @@
 #pragma mark - interface
 - (BOOL)readStrategy {
     __block BOOL success = NO;
-    [MKCTInterface ct_readTimingModePositioningStrategyWithSucBlock:^(id  _Nonnull returnData) {
+    [MKCTInterface ct_readPeriodicModePositioningStrategyWithSucBlock:^(id  _Nonnull returnData) {
         success = YES;
         self.strategy = [returnData[@"result"][@"strategy"] integerValue];
         dispatch_semaphore_signal(self.semaphore);
@@ -80,7 +79,7 @@
 
 - (BOOL)configStrategy {
     __block BOOL success = NO;
-    [MKCTInterface ct_configTimingModePositioningStrategy:self.strategy sucBlock:^{
+    [MKCTInterface ct_configPeriodicModePositioningStrategy:self.strategy sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
@@ -90,20 +89,11 @@
     return success;
 }
 
-- (BOOL)readReportingTimePoint {
+- (BOOL)readReportInterval {
     __block BOOL success = NO;
-    [MKCTInterface ct_readTimingModeReportingTimePointWithSucBlock:^(id  _Nonnull returnData) {
+    [MKCTInterface ct_readPeriodicModeReportIntervalWithSucBlock:^(id  _Nonnull returnData) {
         success = YES;
-        NSArray *pointList = returnData[@"result"][@"pointList"];
-        NSMutableArray *tempList= [NSMutableArray array];
-        for (NSInteger i = 0; i < pointList.count; i ++) {
-            NSDictionary *params = pointList[i];
-            MKCTTimingModeTimePointModel *pointModel = [[MKCTTimingModeTimePointModel alloc] init];
-            pointModel.hour = [params[@"hour"] integerValue];
-            pointModel.minuteGear = [params[@"minuteGear"] integerValue];
-            [tempList addObject:pointModel];
-        }
-        self.pointList = [NSArray arrayWithArray:tempList];
+        self.interval = returnData[@"result"][@"interval"];
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
         dispatch_semaphore_signal(self.semaphore);
@@ -112,9 +102,9 @@
     return success;
 }
 
-- (BOOL)configReportingTimePoint:(NSArray <MKCTTimingModeTimePointModel *>*)pointList {
+- (BOOL)configReportInterval {
     __block BOOL success = NO;
-    [MKCTInterface ct_configTimingModeReportingTimePoint:pointList sucBlock:^{
+    [MKCTInterface ct_configPeriodicModeReportInterval:[self.interval longLongValue] sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
@@ -127,11 +117,18 @@
 #pragma mark - private method
 - (void)operationFailedBlockWithMsg:(NSString *)msg block:(void (^)(NSError *error))block {
     moko_dispatch_main_safe(^{
-        NSError *error = [[NSError alloc] initWithDomain:@"timingModeParams"
+        NSError *error = [[NSError alloc] initWithDomain:@"periodicModeParams"
                                                     code:-999
                                                 userInfo:@{@"errorInfo":msg}];
         block(error);
     })
+}
+
+- (BOOL)validParams {
+    if (!ValidStr(self.interval) || [self.interval integerValue] < 1 || [self.interval integerValue] > 14400) {
+        return NO;
+    }
+    return YES;
 }
 
 #pragma mark - getter
@@ -144,9 +141,17 @@
 
 - (dispatch_queue_t)readQueue {
     if (!_readQueue) {
-        _readQueue = dispatch_queue_create("timingModeQueue", DISPATCH_QUEUE_SERIAL);
+        _readQueue = dispatch_queue_create("periodicModeQueue", DISPATCH_QUEUE_SERIAL);
     }
     return _readQueue;
+}
+
+- (NSString *)intervalPlaceholder {
+    return @"1 ~ 14400";
+}
+
+- (NSString *)intervalUnit {
+    return @"Mins";
 }
 
 @end
