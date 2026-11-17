@@ -18,8 +18,12 @@
 #import "MKHudManager.h"
 #import "MKSettingTextCell.h"
 
-#import "MKCTDownlinkController.h"
-#import "MKCTVibrationController.h"
+#import "MKLoRaDownlinkController.h"
+
+#import "MKCTDownlinkModel.h"
+#import "MKLoRaVibrationController.h"
+
+#import "MKCTVibrationDataModel.h"
 #import "MKCTManDownController.h"
 #import "MKCTAlarmFunctionController.h"
 #import "MKCTTempMonitorSettingsController.h"
@@ -54,13 +58,15 @@ UITableViewDataSource>
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 0 && indexPath.row == 0) {
         //Downlink  For Position
-        MKCTDownlinkController *vc = [[MKCTDownlinkController alloc] init];
+        MKLoRaDownlinkController *vc = [[MKLoRaDownlinkController alloc] init];
+        vc.protocol = [[MKCTDownlinkModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 0 && indexPath.row == 1) {
         //Vibration Detection
-        MKCTVibrationController *vc = [[MKCTVibrationController alloc] init];
+        MKLoRaVibrationController *vc = [[MKLoRaVibrationController alloc] init];
+        vc.protocol = [[MKCTVibrationDataModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }

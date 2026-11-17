@@ -22,11 +22,21 @@
 #import "MKCTInterface.h"
 #import "MKCTInterface+MKCTConfig.h"
 
-#import "MKCTStandbyModeModelController.h"
-#import "MKCTTimingModeController.h"
-#import "MKCTPeriodicModeController.h"
-#import "MKCTMotionModeController.h"
-#import "MKCTTimeSegmentedController.h"
+#import "MKLoRaStandbyModeController.h"
+
+#import "MKCTStandbyModeModel.h"
+#import "MKLoRaTimingModeController.h"
+
+#import "MKCTTimingModeModel.h"
+#import "MKLoRaPeriodicModeController.h"
+
+#import "MKCTPeriodicModeModel.h"
+#import "MKLoRaMotionModeController.h"
+
+#import "MKCTMotionModeModel.h"
+#import "MKLoRaTimeSegmentedController.h"
+
+#import "MKCTTimeSegmentedModel.h"
 
 @interface MKCTDeviceModeController ()<UITableViewDelegate,
 UITableViewDataSource,
@@ -66,31 +76,36 @@ MKTextButtonCellDelegate>
     
     if (indexPath.section == 1 && indexPath.row == 0) {
         //Standby Mode
-        MKCTStandbyModeModelController *vc = [[MKCTStandbyModeModelController alloc] init];
+        MKLoRaStandbyModeController *vc = [[MKLoRaStandbyModeController alloc] init];
+        vc.protocol = [[MKCTStandbyModeModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 1 && indexPath.row == 1) {
         //Timing Mode
-        MKCTTimingModeController *vc = [[MKCTTimingModeController alloc] init];
+        MKLoRaTimingModeController *vc = [[MKLoRaTimingModeController alloc] init];
+        vc.protocol = [[MKCTTimingModeModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 1 && indexPath.row == 2) {
         //Periodic Mode
-        MKCTPeriodicModeController *vc = [[MKCTPeriodicModeController alloc] init];
+        MKLoRaPeriodicModeController *vc = [[MKLoRaPeriodicModeController alloc] init];
+        vc.protocol = [[MKCTPeriodicModeModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 1 && indexPath.row == 3) {
         //Motion Mode
-        MKCTMotionModeController *vc = [[MKCTMotionModeController alloc] init];
+        MKLoRaMotionModeController *vc = [[MKLoRaMotionModeController alloc] init];
+        vc.protocol = [[MKCTMotionModeModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 1 && indexPath.row == 4) {
         //Time-Segmented Mode
-        MKCTTimeSegmentedController *vc = [[MKCTTimeSegmentedController alloc] init];
+        MKLoRaTimeSegmentedController *vc = [[MKLoRaTimeSegmentedController alloc] init];
+        vc.protocol = [[MKCTTimeSegmentedModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }

@@ -1,22 +1,22 @@
 //
-//  MKCTTimeSegmentedModel.m
+//  MKCTTimingModeModel.m
 //  MKLoRaWAN-CT_Example
 //
-//  Created by aa on 2024/11/21.
-//  Copyright © 2024 lovexiaoxia. All rights reserved.
+//  Created by aa on 2021/5/24.
+//  Copyright © 2021 aadyx2007@163.com. All rights reserved.
 //
 
-#import "MKCTTimeSegmentedModel.h"
+#import "MKCTTimingModeModel.h"
 
 #import "MKMacroDefines.h"
 
 #import "MKCTInterface.h"
 #import "MKCTInterface+MKCTConfig.h"
 
-@implementation MKCTTimeSegmentedTimePeriodModel
+@implementation MKCTTimingModeTimePointModel
 @end
 
-@interface MKCTTimeSegmentedModel ()
+@interface MKCTTimingModeModel ()
 
 @property (nonatomic, strong)dispatch_queue_t readQueue;
 
@@ -24,7 +24,7 @@
 
 @end
 
-@implementation MKCTTimeSegmentedModel
+@implementation MKCTTimingModeModel
 
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
     dispatch_async(self.readQueue, ^{
@@ -44,7 +44,7 @@
     });
 }
 
-- (void)configData:(NSArray <MKCTTimeSegmentedTimePeriodModel *>*)pointList
+- (void)configData:(NSArray <MKCTTimingModeTimePointModel *>*)pointList
           sucBlock:(void (^)(void))sucBlock
        failedBlock:(void (^)(NSError *error))failedBlock {
     dispatch_async(self.readQueue, ^{
@@ -67,7 +67,7 @@
 #pragma mark - interface
 - (BOOL)readStrategy {
     __block BOOL success = NO;
-    [MKCTInterface ct_readTimeSegmentedModeStrategyWithSucBlock:^(id  _Nonnull returnData) {
+    [MKCTInterface ct_readTimingModePositioningStrategyWithSucBlock:^(id  _Nonnull returnData) {
         success = YES;
         self.strategy = [returnData[@"result"][@"strategy"] integerValue];
         dispatch_semaphore_signal(self.semaphore);
@@ -80,7 +80,7 @@
 
 - (BOOL)configStrategy {
     __block BOOL success = NO;
-    [MKCTInterface ct_configTimeSegmentedModeStrategy:self.strategy sucBlock:^{
+    [MKCTInterface ct_configTimingModePositioningStrategy:self.strategy sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
@@ -92,18 +92,15 @@
 
 - (BOOL)readReportingTimePoint {
     __block BOOL success = NO;
-    [MKCTInterface ct_readTimeSegmentedModeTimePeriodSettingWithSucBlock:^(id  _Nonnull returnData) {
+    [MKCTInterface ct_readTimingModeReportingTimePointWithSucBlock:^(id  _Nonnull returnData) {
         success = YES;
-        NSArray *pointList = returnData[@"result"][@"timeList"];
+        NSArray *pointList = returnData[@"result"][@"pointList"];
         NSMutableArray *tempList= [NSMutableArray array];
         for (NSInteger i = 0; i < pointList.count; i ++) {
             NSDictionary *params = pointList[i];
-            MKCTTimeSegmentedTimePeriodModel *pointModel = [[MKCTTimeSegmentedTimePeriodModel alloc] init];
-            pointModel.startHour = [params[@"startHour"] integerValue];
-            pointModel.startMinuteGear = [params[@"startMinuteGear"] integerValue];
-            pointModel.endHour = [params[@"endHour"] integerValue];
-            pointModel.endMinuteGear = [params[@"endMinuteGear"] integerValue];
-            pointModel.interval = [params[@"reportInterval"] integerValue];
+            MKCTTimingModeTimePointModel *pointModel = [[MKCTTimingModeTimePointModel alloc] init];
+            pointModel.hour = [params[@"hour"] integerValue];
+            pointModel.minuteGear = [params[@"minuteGear"] integerValue];
             [tempList addObject:pointModel];
         }
         self.pointList = [NSArray arrayWithArray:tempList];
@@ -115,9 +112,9 @@
     return success;
 }
 
-- (BOOL)configReportingTimePoint:(NSArray <MKCTTimeSegmentedTimePeriodModel *>*)pointList {
+- (BOOL)configReportingTimePoint:(NSArray <MKCTTimingModeTimePointModel *>*)pointList {
     __block BOOL success = NO;
-    [MKCTInterface ct_configTimeSegmentedModeTimePeriodSetting:pointList sucBlock:^{
+    [MKCTInterface ct_configTimingModeReportingTimePoint:pointList sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
@@ -147,9 +144,14 @@
 
 - (dispatch_queue_t)readQueue {
     if (!_readQueue) {
-        _readQueue = dispatch_queue_create("TimeSegmentedModeQueue", DISPATCH_QUEUE_SERIAL);
+        _readQueue = dispatch_queue_create("timingModeQueue", DISPATCH_QUEUE_SERIAL);
     }
     return _readQueue;
+}
+
+
+- (NSInteger)maxPointList {
+    return 10;
 }
 
 @end

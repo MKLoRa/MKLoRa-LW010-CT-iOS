@@ -9,7 +9,9 @@
 #import "MKCTLoRaController.h"
 
 #import "MKCTLoRaPageModel.h"
-#import "MKCTLoRaAppSettingController.h"
+#import "MKLoRaApplicationController.h"
+
+#import "MKCTLoRaAppSettingModel.h"
 #import "MKCTLoRaSettingController.h"
 
 @implementation MKCTLoRaController
@@ -35,7 +37,8 @@
 }
 
 - (void)pushToLoRaApplicationPage {
-    MKCTLoRaAppSettingController *vc = [[MKCTLoRaAppSettingController alloc] init];
+    MKLoRaApplicationController *vc = [[MKLoRaApplicationController alloc] init];
+    vc.protocol = [[MKCTLoRaAppSettingModel alloc] init];
     [self.navigationController pushViewController:vc animated:YES];
 }
 
