@@ -42,7 +42,7 @@
     return self;
 }
 
-#pragma mark - MKCTFilterBleFixProtocol
+#pragma mark - MKFilterBleFixProtocol
 
 - (void)timeoutTextFieldValueChanged:(NSString *)value {
     self.timeout = value;
