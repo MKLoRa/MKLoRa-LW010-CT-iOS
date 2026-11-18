@@ -9,7 +9,7 @@
 #import "MKCTDebuggerModel.h"
 
 #import "MKCTCentralManager.h"
-#import "MKCTLogDatabaseManager.h"
+#import "MKLoRaLogDatabaseManager.h"
 
 @interface MKCTDebuggerModel ()<mk_ct_centralManagerLogDelegate>
 
@@ -22,14 +22,18 @@
 #pragma mark - MKLoRaDebuggerPageProtocol
 - (void)fetchLogDataWithSucBlock:(void (^)(NSArray<NSDictionary *> * _Nonnull))sucBlock
                      failedBlock:(void (^)(NSError * _Nonnull))failedBlock {
-    [MKCTLogDatabaseManager readLocalLogsWithMacAddress:self.macAddress
+    [MKLoRaLogDatabaseManager readLocalLogsWithMacAddress:self.macAddress
+                                               databaseName:@"MKCTLogDB"
+                                               tableName:@"MKCTLogDataTable"
                                                sucBlock:sucBlock
                                             failedBlock:failedBlock];
 }
 
 - (void)deleteAllLogsWithSucBlock:(void (^)(void))sucBlock
                       failedBlock:(void (^)(NSError * _Nonnull))failedBlock {
-    [MKCTLogDatabaseManager deleteDatasWithMacAddress:self.macAddress
+    [MKLoRaLogDatabaseManager deleteDatasWithMacAddress:self.macAddress
+                                             databaseName:@"MKCTLogDB"
+                                             tableName:@"MKCTLogDataTable"
                                              sucBlock:sucBlock
                                           failedBlock:failedBlock];
 }
@@ -38,8 +42,10 @@
             macAddress:(NSString *)macAddress
              sucBlock:(void (^)(void))sucBlock
           failedBlock:(void (^)(NSError * _Nonnull))failedBlock {
-    [MKCTLogDatabaseManager insertLogDatas:logList
+    [MKLoRaLogDatabaseManager insertLogDatas:logList
                                 macAddress:macAddress
+                                  databaseName:@"MKCTLogDB"
+                                  tableName:@"MKCTLogDataTable"
                                   sucBlock:sucBlock
                                failedBlock:failedBlock];
 }
