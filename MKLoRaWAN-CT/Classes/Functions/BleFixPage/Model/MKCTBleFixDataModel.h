@@ -8,11 +8,11 @@
 
 #import <Foundation/Foundation.h>
 
-#import "MKCTFilterBleFixProtocol.h"
+#import "MKFilterBleFixProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKCTBleFixDataModel : NSObject<MKCTFilterBleFixProtocol>
+@interface MKCTBleFixDataModel : NSObject<MKFilterBleFixProtocol>
 
 @property (nonatomic, copy)NSString *pageTitle;
 
