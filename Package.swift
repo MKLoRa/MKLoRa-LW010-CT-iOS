@@ -50,8 +50,6 @@ let package = Package(
                 .headerSearchPath("Classes/ConnectModule"),
                 .headerSearchPath("Classes/SDK"),
                 .headerSearchPath("Classes/Target"),
-                .headerSearchPath("Classes/DatabaseManager/LogDatabase"),
-                .headerSearchPath("Classes/DatabaseManager/SyncDatabase"),
                 .headerSearchPath("Classes/Functions/AlarmFunctionPage/Controller"),
                 .headerSearchPath("Classes/Functions/AlarmFunctionPage/Model"),
                 .headerSearchPath("Classes/Functions/AlarmFunctionPage/View"),
