@@ -29,6 +29,7 @@
 - (instancetype)init {
     if (self = [super init]) {
         self.protocol = [[MKCTDeviceInfoModel alloc] init];
+        self.hideBatteryConsumption = YES;
     }
     return self;
 }
