@@ -12,6 +12,11 @@
 
 #import "MKCTInterface.h"
 
+#import "MKLoRaApplicationController.h"
+#import "MKLoRaFullSettingController.h"
+#import "MKCTLoRaAppSettingModel.h"
+#import "MKCTLoRaSettingModel.h"
+
 @interface MKCTLoRaPageModel ()
 
 @property (nonatomic, strong)dispatch_queue_t readQueue;
@@ -97,6 +102,24 @@
     }];
     dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
     return success;
+}
+
+#pragma mark - MKLoRaPageProtocol
+
+- (void)pushToLoRaSettingPageFromController:(UIViewController *)controller {
+    MKLoRaFullSettingController *vc = [[MKLoRaFullSettingController alloc] initWithProtocol:[[MKCTLoRaSettingModel alloc] init]];
+    [controller.navigationController pushViewController:vc animated:YES];
+}
+
+- (void)pushToLoRaApplicationPageFromController:(UIViewController *)controller {
+    MKLoRaApplicationController *vc = [[MKLoRaApplicationController alloc] init];
+    vc.protocol = [[MKCTLoRaAppSettingModel alloc] init];
+    [controller.navigationController pushViewController:vc animated:YES];
+}
+
+- (BOOL)loraPageHandleLeftButtonTapFromController:(UIViewController *)controller {
+    [[NSNotificationCenter defaultCenter] postNotificationName:@"mk_ct_popToRootViewControllerNotification" object:nil];
+    return YES;
 }
 
 #pragma mark - private method
