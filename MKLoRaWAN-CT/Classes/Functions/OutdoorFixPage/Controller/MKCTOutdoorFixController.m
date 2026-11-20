@@ -21,7 +21,7 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    [self.rightButton setImage:LOADICON(@"MKLoRaWAN-CT", @"MKCTOutdoorFixController", @"ct_slotSaveIcon.png") forState:UIControlStateNormal];
+    [self.rightButton setImage:LOADICON(@"MKLoRaWAN-CT", @"MKCTOutdoorFixController", @"ct_slotSaveIcon@2x.png") forState:UIControlStateNormal];
 }
 
 @end

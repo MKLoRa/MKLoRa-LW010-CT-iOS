@@ -16,10 +16,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, copy)NSString *pageTitle;
 
-@property (nonatomic, copy)NSString *saveIconName;
-
-@property (nonatomic, copy, nullable)NSString *bundleName;
-
 /// 1~10
 @property (nonatomic, copy)NSString *timeout;
 

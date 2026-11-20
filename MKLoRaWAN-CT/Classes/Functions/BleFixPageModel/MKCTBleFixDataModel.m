@@ -36,8 +36,6 @@
     self = [super init];
     if (self) {
         _pageTitle = @"Bluetooth Fix";
-        _saveIconName = @"ct_slotSaveIcon";
-        _bundleName = @"MKLoRaWAN-CT";
     }
     return self;
 }
