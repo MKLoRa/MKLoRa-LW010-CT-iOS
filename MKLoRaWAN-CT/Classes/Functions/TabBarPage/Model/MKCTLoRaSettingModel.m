@@ -396,6 +396,10 @@
     return success;
 }
 
+- (NSInteger)regionListIndex {
+    return (self.platform == 0 ? self.region : self.currentRegion);
+}
+
 - (BOOL)configRegion {
     __block BOOL success = NO;
     [MKCTInterface ct_configRegion:self.deviceRegion sucBlock:^{
