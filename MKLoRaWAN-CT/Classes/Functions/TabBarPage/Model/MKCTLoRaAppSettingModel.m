@@ -12,6 +12,7 @@
 
 #import "MKCTInterface.h"
 #import "MKCTInterface+MKCTConfig.h"
+#import "MKCTMessageTypeController.h"
 
 @interface MKCTLoRaAppSettingModel ()
 
@@ -148,6 +149,11 @@
         _readQueue = dispatch_queue_create("LoRaAppSettingQueue", DISPATCH_QUEUE_SERIAL);
     }
     return _readQueue;
+}
+
+- (void)pushToMessageTypePageFromController:(UIViewController *)controller {
+    MKCTMessageTypeController *vc = [[MKCTMessageTypeController alloc] init];
+    [controller.navigationController pushViewController:vc animated:YES];
 }
 
 @end

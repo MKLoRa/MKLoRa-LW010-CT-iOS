@@ -25,12 +25,21 @@
 #import "MKCTGeneralPageModel.h"
 
 #import "MKCTDeviceModeController.h"
-#import "MKCTAuxiliaryController.h"
+#import "MKLoRaAuxiliaryController.h"
 #import "MKLoRaAxisSettingController.h"
 #import "MKLoRaBleSettingsController.h"
 
 #import "MKCTAxisSettingDataModel.h"
 #import "MKCTBleSettingsModel.h"
+
+#import "MKLoRaDownlinkController.h"
+#import "MKCTDownlinkModel.h"
+#import "MKLoRaVibrationController.h"
+#import "MKCTVibrationDataModel.h"
+#import "MKCTManDownController.h"
+#import "MKCTAlarmFunctionController.h"
+#import "MKCTTempMonitorSettingsController.h"
+#import "MKCTLightMonitorSettingsController.h"
 
 @interface MKCTGeneralController ()<UITableViewDelegate,
 UITableViewDataSource,
@@ -107,7 +116,35 @@ MKTextFieldCellDelegate>
     }
     if (indexPath.section == 1 && indexPath.row == 0) {
         //Auxiliary Operation
-        MKCTAuxiliaryController *vc = [[MKCTAuxiliaryController alloc] init];
+        NSArray *rows = @[
+            [MKLoRaAuxiliaryRowModel rowWithTitle:@"Downlink For Position" tapHandler:^(UIViewController *fromViewController) {
+                MKLoRaDownlinkController *vc = [[MKLoRaDownlinkController alloc] init];
+                vc.protocol = [[MKCTDownlinkModel alloc] init];
+                [fromViewController.navigationController pushViewController:vc animated:YES];
+            }],
+            [MKLoRaAuxiliaryRowModel rowWithTitle:@"Shock Detection" tapHandler:^(UIViewController *fromViewController) {
+                MKLoRaVibrationController *vc = [[MKLoRaVibrationController alloc] init];
+                vc.protocol = [[MKCTVibrationDataModel alloc] init];
+                [fromViewController.navigationController pushViewController:vc animated:YES];
+            }],
+            [MKLoRaAuxiliaryRowModel rowWithTitle:@"ManDown Detection" tapHandler:^(UIViewController *fromViewController) {
+                MKCTManDownController *vc = [[MKCTManDownController alloc] init];
+                [fromViewController.navigationController pushViewController:vc animated:YES];
+            }],
+            [MKLoRaAuxiliaryRowModel rowWithTitle:@"Alarm Function" tapHandler:^(UIViewController *fromViewController) {
+                MKCTAlarmFunctionController *vc = [[MKCTAlarmFunctionController alloc] init];
+                [fromViewController.navigationController pushViewController:vc animated:YES];
+            }],
+            [MKLoRaAuxiliaryRowModel rowWithTitle:@"Temperature Monitor Settings" tapHandler:^(UIViewController *fromViewController) {
+                MKCTTempMonitorSettingsController *vc = [[MKCTTempMonitorSettingsController alloc] init];
+                [fromViewController.navigationController pushViewController:vc animated:YES];
+            }],
+            [MKLoRaAuxiliaryRowModel rowWithTitle:@"Lighting Monitor Settings" tapHandler:^(UIViewController *fromViewController) {
+                MKCTLightMonitorSettingsController *vc = [[MKCTLightMonitorSettingsController alloc] init];
+                [fromViewController.navigationController pushViewController:vc animated:YES];
+            }],
+        ];
+        MKLoRaAuxiliaryController *vc = [[MKLoRaAuxiliaryController alloc] initWithRows:rows];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
@@ -287,7 +324,7 @@ MKTextFieldCellDelegate>
 #pragma mark - UI
 - (void)loadSubViews {
     self.defaultTitle = @"General Settings";
-    [self.rightButton setImage:LOADICON(@"MKLoRaWAN-CT", @"MKCTGeneralController", @"ct_slotSaveIcon.png") forState:UIControlStateNormal];
+    [self.rightButton setImage:LOADICON(@"MKLoRaWAN-CT", @"MKCTGeneralController", @"ct_slotSaveIcon@2x.png") forState:UIControlStateNormal];
     [self.view addSubview:self.tableView];
     [self.tableView mas_makeConstraints:^(MASConstraintMaker *make) {
         make.left.mas_equalTo(0);

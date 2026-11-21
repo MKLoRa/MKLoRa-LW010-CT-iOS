@@ -208,7 +208,7 @@ MKCTAlarmFunctionCellDelegate>
 #pragma mark - UI
 - (void)loadSubViews {
     self.defaultTitle = @"Alarm Function";
-    [self.rightButton setImage:LOADICON(@"MKLoRaWAN-CT", @"MKCTAlarmFunctionController", @"ct_slotSaveIcon.png") forState:UIControlStateNormal];
+    [self.rightButton setImage:LOADICON(@"MKLoRaWAN-CT", @"MKCTAlarmFunctionController", @"ct_slotSaveIcon@2x.png") forState:UIControlStateNormal];
     [self.view addSubview:self.tableView];
     [self.tableView mas_makeConstraints:^(MASConstraintMaker *make) {
         make.left.mas_equalTo(0);
