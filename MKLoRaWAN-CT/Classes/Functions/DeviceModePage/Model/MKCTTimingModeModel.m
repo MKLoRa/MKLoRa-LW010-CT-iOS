@@ -44,7 +44,7 @@
     });
 }
 
-- (void)configData:(NSArray <MKCTTimingModeTimePointModel *>*)pointList
+- (void)configData:(NSArray <MKLoRaTimingModeTimePointModel *>*)pointList
           sucBlock:(void (^)(void))sucBlock
        failedBlock:(void (^)(NSError *error))failedBlock {
     dispatch_async(self.readQueue, ^{
@@ -62,6 +62,10 @@
             }
         });
     });
+}
+
+- (void)configDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
+    [self configData:self.pointList sucBlock:sucBlock failedBlock:failedBlock];
 }
 
 #pragma mark - interface
@@ -112,9 +116,9 @@
     return success;
 }
 
-- (BOOL)configReportingTimePoint:(NSArray <MKCTTimingModeTimePointModel *>*)pointList {
+- (BOOL)configReportingTimePoint:(NSArray <MKLoRaTimingModeTimePointModel *>*)pointList {
     __block BOOL success = NO;
-    [MKCTInterface ct_configTimingModeReportingTimePoint:pointList sucBlock:^{
+    [MKCTInterface ct_configTimingModeReportingTimePoint:(NSArray<mk_ct_timingModeReportingTimePointProtocol> *)pointList sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {

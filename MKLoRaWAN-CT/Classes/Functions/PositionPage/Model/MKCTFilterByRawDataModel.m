@@ -53,7 +53,7 @@
     return self;
 }
 
-#pragma mark - MKCTFilterByRawDataProtocol
+#pragma mark - MKFilterByRawDataProtocol
 
 - (NSArray<NSNumber *> *)supportedRawDataTypesForSection2 {
     return @[@(mk_filterByRawDataType_BXPButton),
@@ -112,7 +112,7 @@
             MKFilterByBXPButtonController *vc = [[MKFilterByBXPButtonController alloc] init];
             MKCTFilterByBXPButtonModel *model = [[MKCTFilterByBXPButtonModel alloc] init];
             model.pageTitle = @"BXP-Button Filter";
-            vc.protocol = model;
+            vc.protocol = (id<MKFilterByBXPButtonProtocol>)model;
             [navController pushViewController:vc animated:YES];
             return;
         }

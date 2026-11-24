@@ -75,6 +75,10 @@
     });
 }
 
+- (void)configDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
+    [self configData:self.pointList sucBlock:sucBlock failedBlock:failedBlock];
+}
+
 #pragma mark - interface
 - (BOOL)readStrategy {
     __block BOOL success = NO;
@@ -128,7 +132,7 @@
 
 - (BOOL)configReportingTimePoint:(NSArray <MKCTTimeSegmentedTimePeriodModel *>*)pointList {
     __block BOOL success = NO;
-    [MKCTInterface ct_configTimeSegmentedModeTimePeriodSetting:pointList sucBlock:^{
+    [MKCTInterface ct_configTimeSegmentedModeTimePeriodSetting:(NSArray<mk_ct_timeSegmentedModeTimePeriodSettingProtocol> *)pointList sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {

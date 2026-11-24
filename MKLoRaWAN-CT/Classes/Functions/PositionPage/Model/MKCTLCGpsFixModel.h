@@ -8,9 +8,11 @@
 
 #import <Foundation/Foundation.h>
 
+#import "MKLoRaLCGpsFixPageProtocol.h"
+
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKCTLCGpsFixModel : NSObject
+@interface MKCTLCGpsFixModel : NSObject<MKLoRaLCGpsFixPageProtocol>
 
 @property (nonatomic, copy)NSString *timeout;
 

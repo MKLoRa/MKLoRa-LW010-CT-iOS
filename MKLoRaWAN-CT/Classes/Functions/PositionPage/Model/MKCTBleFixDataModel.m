@@ -20,7 +20,8 @@
 
 #import "MKCTFilterByMacModel.h"
 #import "MKCTFilterByAdvNameModel.h"
-#import "MKCTFilterByRawDataController.h"
+#import "MKCTFilterByRawDataModel.h"
+#import "MKFilterByRawDataController.h"
 
 @interface MKCTBleFixDataModel ()
 
@@ -87,7 +88,8 @@
 }
 
 - (void)pushFilterByRawDataControllerWithNav:(UINavigationController *)nav {
-    MKCTFilterByRawDataController *vc = [[MKCTFilterByRawDataController alloc] init];
+    MKCTFilterByRawDataModel *model = [[MKCTFilterByRawDataModel alloc] init];
+    MKFilterByRawDataController *vc = [[MKFilterByRawDataController alloc] initWithProtocol:model];
     [nav pushViewController:vc animated:YES];
 }
 
