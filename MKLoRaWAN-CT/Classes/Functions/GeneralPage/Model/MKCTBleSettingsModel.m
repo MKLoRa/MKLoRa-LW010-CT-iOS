@@ -278,6 +278,14 @@
     return @"(-40,-20,-16,-12,-8,-4,0,+3,+4)";
 }
 
+- (NSInteger)bleSettingsPageAdvIntervalMaxLength {
+    return 2;
+}
+
+- (NSString *)bleSettingsPageAdvIntervalPlaceholder {
+    return @"1-60";
+}
+
 #pragma mark - Private method
 
 - (NSArray<NSString *> *)txPowerValues {
