@@ -39,7 +39,8 @@
 #import "MKCTManDownController.h"
 #import "MKCTAlarmFunctionController.h"
 #import "MKCTTempMonitorSettingsController.h"
-#import "MKCTLightMonitorSettingsController.h"
+#import "MKLoRaLightMonitorSettingsController.h"
+#import "MKCTLightMonitorSettingsModel.h"
 
 @interface MKCTGeneralController ()<UITableViewDelegate,
 UITableViewDataSource,
@@ -140,7 +141,8 @@ MKTextFieldCellDelegate>
                 [fromViewController.navigationController pushViewController:vc animated:YES];
             }],
             [MKLoRaAuxiliaryRowModel rowWithTitle:@"Lighting Monitor Settings" tapHandler:^(UIViewController *fromViewController) {
-                MKCTLightMonitorSettingsController *vc = [[MKCTLightMonitorSettingsController alloc] init];
+                MKLoRaLightMonitorSettingsController *vc = [[MKLoRaLightMonitorSettingsController alloc] init];
+                vc.protocol = [[MKCTLightMonitorSettingsModel alloc] init];
                 [fromViewController.navigationController pushViewController:vc animated:YES];
             }],
         ];

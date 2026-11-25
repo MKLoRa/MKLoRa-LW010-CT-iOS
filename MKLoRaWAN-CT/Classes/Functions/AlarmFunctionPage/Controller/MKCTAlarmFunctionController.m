@@ -9,8 +9,8 @@
 #import "MKCTAlarmFunctionController.h"
 
 #import "MKCTAlarmFunctionModel.h"
-#import "MKCTAlertAlarmSettingsController.h"
-#import "MKCTSosAlarmSettingsController.h"
+#import "MKCTAlertAlarmSettingsModel.h"
+#import "MKCTSosAlarmSettingsModel.h"
 
 @implementation MKCTAlarmFunctionController
 
@@ -23,11 +23,15 @@
 
 #pragma mark - sub page
 - (MKLoRaAlertAlarmSettingsController *)alertAlarmSettingsController {
-    return [[MKCTAlertAlarmSettingsController alloc] init];
+    MKLoRaAlertAlarmSettingsController *vc = [[MKLoRaAlertAlarmSettingsController alloc] init];
+    vc.protocol = [[MKCTAlertAlarmSettingsModel alloc] init];
+    return vc;
 }
 
 - (MKLoRaSosAlarmSettingsController *)sosAlarmSettingsController {
-    return [[MKCTSosAlarmSettingsController alloc] init];
+    MKLoRaSosAlarmSettingsController *vc = [[MKLoRaSosAlarmSettingsController alloc] init];
+    vc.protocol = [[MKCTSosAlarmSettingsModel alloc] init];
+    return vc;
 }
 
 @end
