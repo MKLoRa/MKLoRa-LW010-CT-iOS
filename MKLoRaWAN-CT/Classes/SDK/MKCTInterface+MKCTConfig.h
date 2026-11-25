@@ -249,6 +249,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 /// Configure Timing Mode Reporting Time Point.
 /// @param dataList up to 10 groups of filters.
+///  hour:0~23,
+///  minuteGear: 0~3（0:00 1:15 2:30 3:45）
 /// @param sucBlock Success callback
 /// @param failedBlock Failure callback
 + (void)ct_configTimingModeReportingTimePoint:(NSArray <mk_ct_timingModeReportingTimePointProtocol>*)dataList

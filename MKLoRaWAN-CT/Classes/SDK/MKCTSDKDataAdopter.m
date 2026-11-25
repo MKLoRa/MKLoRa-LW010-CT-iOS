@@ -342,14 +342,14 @@
     NSString *resultString = len;
     for (NSInteger i = 0; i < dataList.count; i ++) {
         id <mk_ct_timingModeReportingTimePointProtocol>data = dataList[i];
-        if (data.hour < 0 || data.hour > 23 || data.minuteGear < 0 || data.minuteGear > 59) {
+        if (data.hour < 0 || data.hour > 23 || data.minuteGear < 0 || data.minuteGear > 3) {
             return @"";
         }
         NSInteger timeValue = 0;
         if (data.hour == 0 && data.minuteGear == 0) {
             timeValue = 1440;
         }else {
-            timeValue = 60 * data.hour + data.minuteGear;
+            timeValue = 60 * data.hour + 15 * data.minuteGear;
         }
         NSString *timeString = [MKBLEBaseSDKAdopter fetchHexValue:timeValue byteLen:2];
         resultString = [resultString stringByAppendingString:timeString];
@@ -439,9 +439,9 @@
         NSInteger hour = 0;
         NSInteger minuteGear = 0;
         if (tempValue < 1440) {
-            //如果是96，表示00:00
+            //minuteGear:0(00分) 1(15分) 2(30分) 3(45分)
             hour = tempValue / 60;
-            minuteGear = tempValue % 60;
+            minuteGear = (tempValue % 60) / 15;
         }
         [tempList addObject:@{
             @"hour":@(hour),

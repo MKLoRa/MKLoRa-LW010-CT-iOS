@@ -158,4 +158,8 @@
     return 10;
 }
 
+- (NSArray<NSString *> *)timePointMinuteGearList {
+    return @[@"00", @"15", @"30", @"45"];
+}
+
 @end
