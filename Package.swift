@@ -16,7 +16,7 @@ let package = Package(
         .package(url: "https://github.com/MOKO-iOS-Base-Library/MKBaseBleModule.git", from: "1.1.6"),
         .package(url: "https://github.com/MOKO-iOS-Base-Library/MKCustomUIModule.git", from: "2.1.17"),
         .package(url: "https://github.com/MOKO-iOS-Base-Library/MKFilterPagesModule.git", from: "0.0.19"),
-        .package(url: "https://github.com/MOKO-iOS-Base-Library/LoRaCommonModule.git", from: "0.1.63"),
+        .package(url: "https://github.com/MOKO-iOS-Base-Library/LoRaCommonModule.git", from: "0.1.65"),
         .package(url: "git@120.27.8.241:MokoTest/MKIoTDM_iOS.git", from: "0.1.9"),
     ],
     targets: [
@@ -50,7 +50,6 @@ let package = Package(
                 .headerSearchPath("Classes/Target"),
                 .headerSearchPath("Classes/Functions/AlarmFunctionPage/Controller"),
                 .headerSearchPath("Classes/Functions/AlarmFunctionPage/Model"),
-                .headerSearchPath("Classes/Functions/AlarmFunctionPage/View"),
                 .headerSearchPath("Classes/Functions/AlertAlarmSettingsPage/Controller"),
                 .headerSearchPath("Classes/Functions/AlertAlarmSettingsPage/Model"),
                 .headerSearchPath("Classes/Functions/DeviceInfoPage/Controller"),

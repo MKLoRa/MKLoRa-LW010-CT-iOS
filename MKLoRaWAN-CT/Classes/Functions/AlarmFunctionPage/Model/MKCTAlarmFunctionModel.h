@@ -7,10 +7,11 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "MKLoRaAlarmFunctionPageProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKCTAlarmFunctionModel : NSObject
+@interface MKCTAlarmFunctionModel : NSObject<MKLoRaAlarmFunctionPageProtocol>
 
 /// 0:No  1:Alert  2:SOS
 @property (nonatomic, assign)NSInteger alarmType;

@@ -7,10 +7,11 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "MKLoRaLightMonitorSettingsPageProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKCTLightMonitorSettingsModel : NSObject
+@interface MKCTLightMonitorSettingsModel : NSObject<MKLoRaLightMonitorSettingsPageProtocol>
 
 
 @property (nonatomic, assign)BOOL isOn;

@@ -6,11 +6,11 @@
 //  Copyright © 2024 lovexiaoxia. All rights reserved.
 //
 
-#import "MKBaseViewController.h"
+#import "MKLoRaLightMonitorSettingsController.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKCTLightMonitorSettingsController : MKBaseViewController
+@interface MKCTLightMonitorSettingsController : MKLoRaLightMonitorSettingsController
 
 @end
 

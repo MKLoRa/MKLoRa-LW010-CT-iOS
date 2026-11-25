@@ -157,6 +157,11 @@
     })
 }
 
+#pragma mark - MKLoRaAlertAlarmSettingsPageProtocol
+- (NSArray<NSString *> *)strategyDataList {
+    return @[@"BLE",@"GPS",@"BLE+GPS",@"BLE*GPS"];
+}
+
 #pragma mark - getter
 - (dispatch_semaphore_t)semaphore {
     if (!_semaphore) {
