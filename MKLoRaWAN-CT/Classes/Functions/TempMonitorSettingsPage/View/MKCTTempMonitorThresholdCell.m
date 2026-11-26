@@ -24,6 +24,9 @@
 
 @property (nonatomic, strong)UILabel *unitLabel;
 
+/// 上一次合法的输入内容，非法输入时回退到该值
+@property (nonatomic, copy)NSString *lastValidText;
+
 @end
 
 @implementation MKCTTempMonitorThresholdCell
@@ -75,42 +78,53 @@
 - (void)textFieldChanged:(NSNotification *) noti {
     NSString *tempString = self.textField.text;
     tempString = [tempString stringByReplacingOccurrencesOfString:@" " withString:@""];
-    if (!ValidStr(tempString)) {
-        self.textField.text = @"";
-        if ([self.delegate respondsToSelector:@selector(ct_tempMonitorThresholdCell_valueChanged:value:)]) {
-            [self.delegate ct_tempMonitorThresholdCell_valueChanged:self.dataModel.index value:self.textField.text];
-        }
-        return;
-    }
-    if (tempString.length > 3) {
-        self.textField.text = [tempString substringToIndex:3];
-        if ([self.delegate respondsToSelector:@selector(ct_tempMonitorThresholdCell_valueChanged:value:)]) {
-            [self.delegate ct_tempMonitorThresholdCell_valueChanged:self.dataModel.index value:self.textField.text];
-        }
-        return;
-    }
-    NSString *inputString = [tempString substringFromIndex:(self.textField.text.length - 1)];
-    if ([inputString regularExpressions:isRealNumbers]) {
+    //只输入负号时保留，方便继续输入负数
+    if ([tempString isEqualToString:@"-"]) {
         self.textField.text = tempString;
-        if ([self.delegate respondsToSelector:@selector(ct_tempMonitorThresholdCell_valueChanged:value:)]) {
-            [self.delegate ct_tempMonitorThresholdCell_valueChanged:self.dataModel.index value:self.textField.text];
-        }
+        [self notifyDelegate];
         return;
     }
-    if ([inputString isEqualToString:@"-"]) {
-        if (tempString.length == 1) {
-            self.textField.text = tempString;
-            if ([self.delegate respondsToSelector:@selector(ct_tempMonitorThresholdCell_valueChanged:value:)]) {
-                [self.delegate ct_tempMonitorThresholdCell_valueChanged:self.dataModel.index value:self.textField.text];
-            }
-            return;
-        }
-        //负号只能在第一个
-        self.textField.text = [tempString substringToIndex:self.textField.text.length - 1];
-        if ([self.delegate respondsToSelector:@selector(ct_tempMonitorThresholdCell_valueChanged:value:)]) {
-            [self.delegate ct_tempMonitorThresholdCell_valueChanged:self.dataModel.index value:self.textField.text];
-        }
+    if (![self validText:tempString]) {
+        self.textField.text = SafeStr(self.lastValidText);
+        [self notifyDelegate];
         return;
+    }
+    self.lastValidText = tempString;
+    self.textField.text = tempString;
+    [self notifyDelegate];
+}
+
+/// 只允许整数，且取值范围 -20~60
+- (BOOL)validText:(NSString *)text {
+    if (!ValidStr(text)) {
+        return YES;
+    }
+    BOOL negative = [text hasPrefix:@"-"];
+    NSString *body = (negative ? [text substringFromIndex:1] : text);
+    if (!ValidStr(body) || body.length > 2) {
+        return NO;
+    }
+    for (NSUInteger i = 0; i < body.length; i++) {
+        unichar character = [body characterAtIndex:i];
+        if (character < '0' || character > '9') {
+            return NO;
+        }
+    }
+    NSInteger value = body.integerValue * (negative ? -1 : 1);
+    return (value >= -20 && value <= 60);
+}
+
+- (void)notifyDelegate {
+    if ([self.delegate respondsToSelector:@selector(ct_tempMonitorThresholdCell_valueChanged:value:)]) {
+        [self.delegate ct_tempMonitorThresholdCell_valueChanged:self.dataModel.index value:self.textField.text];
+    }
+}
+
+- (void)textFieldDidEndEditing:(UITextField *)textField {
+    if ([textField.text isEqualToString:@"-"]) {
+        textField.text = @"";
+        self.lastValidText = @"";
+        [self notifyDelegate];
     }
 }
 
@@ -123,6 +137,7 @@
     }
     self.msgLabel.text = SafeStr(_dataModel.msg);
     self.textField.text = SafeStr(_dataModel.value);
+    self.lastValidText = self.textField.text;
 }
 
 #pragma mark - getter
@@ -144,6 +159,7 @@
         _textField.font = MKFont(15.f);
         _textField.textAlignment = NSTextAlignmentLeft;
         _textField.placeholder = @"-20~60";
+        _textField.delegate = self;
         
         _textField.layer.masksToBounds = YES;
         _textField.layer.borderWidth = 0.5f;
